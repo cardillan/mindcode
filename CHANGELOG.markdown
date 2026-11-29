@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project now adheres to [Semantic Versioning](https://semver.org/).
 
-## 3.21.2 – 2026-11-22
+## 3.21.2 – 2026-11-29
 
 ### Fixed
 
@@ -16,7 +16,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 ### Added
 
 * Added the [`findLinkedBlocksMessage` function](/doc/syntax/SYSTEM-LIBRARY-BLOCKS.markdown#findlinkedblocksmessage) to the `blocks` system library: the status output is sent to a message block found during dynamic block linking.
-
 
 ### Changed
 

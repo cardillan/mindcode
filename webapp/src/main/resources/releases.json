@@ -1,6 +1,18 @@
 {
   "releases": [
     {
+      "version": "3.21.2",
+      "importance": "recommended",
+      "features": [
+        "Fix: incorrect array access evaluation in unreachable code",
+        "Fix: Data Flow Optimization could produce incorrect code",
+        "Fix: a possible internal error in expression optimization",
+        "Fix: the --no-update-check command-line option had no effect",
+        "Changed the emitLog() and systemLog() functions behavior",
+        "Updated the blocks system library"
+      ]
+    },
+    {
       "version": "3.21.1",
       "importance": "critical",
       "features": [
