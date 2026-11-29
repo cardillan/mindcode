@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 ### Fixed
 
 * Fixed incorrect array access evaluation in unreachable code ([#552](https://github.com/cardillan/mindcode/issues/552)).
+* Fixed incorrect Data Flow Optimization ([#562](https://github.com/cardillan/mindcode/issues/562)).
 * Fixed a possible internal error when a variable whose value was determined to be `null` was used to access an array element.
 * Fixed the `--no-update-check` command-line option having no effect.
 

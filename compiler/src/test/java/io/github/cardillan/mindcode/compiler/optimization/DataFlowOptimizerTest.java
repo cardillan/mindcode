@@ -162,6 +162,29 @@ class DataFlowOptimizerTest extends AbstractOptimizerTest<DataFlowOptimizer> {
     }
 
     @Nested
+    class BackPropagation {
+        @Test
+        void backpropagationTest1() {
+            assertCompilesTo("""
+                            var array[] = (1,2,3);
+                            var offset = 1;
+                            
+                            l = length(array);
+                            for var i in offset ... l descending do
+                                array[i] = array[i - offset];
+                            end;
+                            for var i in 0 ... offset do
+                                array[i] = 0;
+                            end;
+                            
+                            print(array);
+                            """,
+                    createInstruction(PRINT, q("012"))
+            );
+        }
+    }
+
+    @Nested
     class CaseStatements {
         @Test
         void handlesCaseExpressions() {
@@ -1832,7 +1855,7 @@ class DataFlowOptimizerTest extends AbstractOptimizerTest<DataFlowOptimizer> {
                             inline def foo()
                                 return rand(10) > 5;
                             end;
-                        
+                            
                             print(foo() and p);
                             """,
                     createInstruction(SET, "p", "1"),

@@ -114,6 +114,8 @@ class DataFlowOptimizer extends AbstractConditionalOptimizer {
 
         if (advancedGlobal() && currentPass > 1) {
             boolean updated = false;
+
+            // Back propagation: we go through variable definitions and try to replace them with values that were assigned to the variable later.
             for (Definition definition : definitions) {
                 LogicVariable variable = definition.variable;
 
@@ -136,9 +138,23 @@ class DataFlowOptimizer extends AbstractConditionalOptimizer {
 
                     if (!canReplace) continue;
 
+                    // What we're replacing the definition with
+                    // The definition of this variable must not be newer than the definition of our variable
+                    LogicVariable result = set.getResult();
+
+                    // Find the definition corresponding to this instruction
+                    // No change must occur between this instruction and the first one
+                    int limit = definitions.stream().filter(d -> d.variable.equals(result) && d.instructions.contains(set))
+                            .mapToInt(d -> d.counter).max().orElse(Integer.MAX_VALUE);
+
+                    if (definitions.stream().anyMatch(d -> d.variable.equals(result)
+                            && d.counter > definition.counter && d.counter < limit)) {
+                        continue;
+                    }
+
                     for (int index : indexes) {
                         LogicInstruction instruction = instructionAt(index);
-                        replaceInstruction(index, replaceAllArgs(instruction, variable, set.getResult()));
+                        replaceInstruction(index, replaceAllArgs(instruction, variable, result));
                     }
                     invalidateInstruction(setIndex);
                     updated = true;
