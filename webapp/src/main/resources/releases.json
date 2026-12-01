@@ -1,6 +1,14 @@
 {
   "releases": [
     {
+      "version": "3.21.3",
+      "importance": "recommended",
+      "features": [
+        "Fix: incorrect function call matching for ref parameters",
+        "Added the --update-check command-line option"
+      ]
+    },
+    {
       "version": "3.21.2",
       "importance": "recommended",
       "features": [
