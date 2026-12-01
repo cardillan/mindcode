@@ -75,7 +75,7 @@
 		"typescript-eslint": "^8.73.0",
 		"vaul-svelte": "^1.0.0-next.7",
 		"vite": "^8.4.0",
-		"vitest": "^5.1.1"
+		"vitest": "^5.1.2"
 	},
 	"imports": {
 		"#lib": "./src/lib/index.js",
