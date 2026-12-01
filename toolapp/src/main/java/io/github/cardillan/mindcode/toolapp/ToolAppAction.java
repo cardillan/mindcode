@@ -39,10 +39,7 @@ public enum ToolAppAction {
         long runStart = System.nanoTime();
         try {
             if (arguments.getBoolean("no_update_check") != Boolean.TRUE) {
-                String message = UpdateChecker.checkForUpdates();
-                if (message != null && !message.isEmpty()) {
-                    System.err.println(message);
-                }
+                UpdateChecker.checkForUpdates(false);
             }
 
             if (supportsParallelism) {

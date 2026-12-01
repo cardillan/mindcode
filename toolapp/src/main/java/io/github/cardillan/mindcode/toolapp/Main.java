@@ -2,6 +2,7 @@ package io.github.cardillan.mindcode.toolapp;
 
 import io.github.cardillan.mindcode.Version;
 import io.github.cardillan.mindcode.profile.CompilerProfile;
+import io.github.cardillan.mindcode.toolapp.updates.UpdateChecker;
 import net.sourceforge.argparse4j.ArgumentParsers;
 import net.sourceforge.argparse4j.DefaultSettings;
 import net.sourceforge.argparse4j.impl.Arguments;
@@ -37,6 +38,10 @@ public class Main {
                 .help("show program's version number and exit")
                 .action(Arguments.version()); // Use the version action
 
+        parser.addArgument("--update-check")
+                .help("perform an update check and exit")
+                .action(updateCheckAction());
+
         parser.addArgument("--no-update-check")
                 .help("do not perform periodic update check, do not announce new versions")
                 .action(Arguments.storeTrue());
@@ -67,4 +72,22 @@ public class Main {
         }
     }
 
+    private static ArgumentAction updateCheckAction() {
+        return new ArgumentAction() {
+            @Override
+            public void run(ArgumentParser parser, Argument arg, Map<String, Object> attrs, String flag, Object value)  {
+                UpdateChecker.checkForUpdates(true);
+                System.exit(0);
+            }
+
+            @Override
+            public void onAttach(Argument arg) {
+            }
+
+            @Override
+            public boolean consumeArgument() {
+                return false;
+            }
+        };
+    }
 }

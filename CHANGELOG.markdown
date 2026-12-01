@@ -10,6 +10,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 * Fixed incorrect function call matching for `ref` parameters.
 
+### Added
+
+* Added a [`--update-check` command-line option](doc/syntax/TOOLS-CMDLINE.markdown#update-detection) to explicitly request an update check.
+
+### Changed
+
+* The logic function reference has been restructured: instructions are grouped by category and ordered opcode.
+
 ## 3.21.2 – 2026-11-29
 
 ### Fixed
@@ -241,7 +249,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ### Added
 
-* Added support for the updated [`cutscene` instruction](/doc/syntax/FUNCTIONS-82.markdown#instruction-cutscene) in target `8.2`.
+* Added support for the updated [`cutscene` instruction](/doc/syntax/FUNCTIONS-82.markdown#instruction-cutscene-cutscene) in target `8.2`.
 
 ## 3.17.4 – 2026-07-26
 
@@ -1324,8 +1332,8 @@ The newly added features are fully functional. There's an unfinished support for
 ### Changed
 
 * **Breaking:** changed the default language target from ML7 to ML7A. The following functions are affected:
-  * `getBlock`: previously, the building at given coordinates was returned through an output parameter. In ML7A, the building is returned through function return value. See [`getBlock()`](doc/syntax/FUNCTIONS-71.markdown#instruction-unit-control).
-  * `ulocate`: previously, the function returned a boolean value (`true` when the building was found, `false` otherwise). In ML7A, the function returns a building (if found), and the `found` flag is returned through an output parameter. See [`getBlock()`](doc/syntax/FUNCTIONS-71.markdown#instruction-unit-locate).
+  * `getBlock`: previously, the building at given coordinates was returned through an output parameter. In ML7A, the building is returned through function return value. See [`getBlock()`](doc/syntax/FUNCTIONS-71.markdown#instruction-ucontrol-unit-control).
+  * `ulocate`: previously, the function returned a boolean value (`true` when the building was found, `false` otherwise). In ML7A, the function returns a building (if found), and the `found` flag is returned through an output parameter. See [`getBlock()`](doc/syntax/FUNCTIONS-71.markdown#instruction-ulocate-unit-locate).
 * Changed automatic generation of IntelliJ IDEA settings files to only modify the zip files when the content of the contained files changes.
 * Changed Loop Unrolling Optimization to handle more cases of loop control variable modification run on the `advanced` level.
 
@@ -1661,7 +1669,7 @@ Experimental features may contain bugs, break existing code or produce suboptima
 * Added limited support for the new `sync` instruction through the `sync()` function. The function requires a global
   variable as a parameter (see [the `sync()` function](doc/syntax/FUNCTIONS.markdown#the-sync-function) for
   the description of the function and the limitations imposed on it).
-* Added support for the [`effect` instruction](doc/syntax/FUNCTIONS-71.markdown#instruction-effect).
+* Added support for the [`effect` instruction](doc/syntax/FUNCTIONS-71.markdown#instruction-effect-effect).
 * Added more capabilities to the
   [Expression Optimization](doc/syntax/optimizations/EXPRESSION-OPTIMIZATION.markdown):
   * Replacing `@this.x` and `@this.y` expressions by the `@thisx`/`@thisy` built-in constants.
@@ -1902,7 +1910,7 @@ Experimental features may contain bugs, break existing code or produce suboptima
 
 ### Added
 
-* Added support for the [`unitHealth` function](doc/syntax/FUNCTIONS-70.markdown#instruction-set-rule).
+* Added support for the [`unitHealth` function](doc/syntax/FUNCTIONS-70.markdown#instruction-setrule-set-rule).
 
 ### Fixed
 
@@ -1918,7 +1926,7 @@ Experimental features may contain bugs, break existing code or produce suboptima
 
 ### Added
 
-* Added support for the new [`angleDiff` operation](doc/syntax/FUNCTIONS-70.markdown#instruction-operation) in Mindustry v145.
+* Added support for the new [`angleDiff` operation](doc/syntax/FUNCTIONS-70.markdown#instruction-op-operation) in Mindustry v145.
 
 ## 2023-06-17
 
@@ -2065,11 +2073,11 @@ Note: the bug fixed in this release only affects the command line tool. The web 
 
 * Added language target `7A`, i.e., Mindcode Logic version 7, revision A. Uses the same instruction set as `7`, except
   the `getBlock` and `ulocate` functions returning the located block/building.
-  See [`getBlock`](doc/syntax/FUNCTIONS-71.markdown#instruction-unit-control),
-  [`ulocate`](doc/syntax/FUNCTIONS-71.markdown#instruction-unit-locate). Target `7` is still default both in webapp
+  See [`getBlock`](doc/syntax/FUNCTIONS-71.markdown#instruction-ucontrol-unit-control),
+  [`ulocate`](doc/syntax/FUNCTIONS-71.markdown#instruction-ulocate-unit-locate). Target `7` is still default both in webapp
   and in the command line tool, so the change doesn't break existing code.
 * Added support for the reintroduced `ucontrol pathfind` instruction. When issued, navigates the current unit to a given
-  location using AI to avoid obstacles. See [`ucontrol`](doc/syntax/FUNCTIONS-71.markdown#instruction-unit-control).
+  location using AI to avoid obstacles. See [`ucontrol`](doc/syntax/FUNCTIONS-71.markdown#instruction-ucontrol-unit-control).
 * Added command line options for [Schematic Decompiler](doc/syntax/TOOLS-CMDLINE.markdown#process-schematic-action-help)
   to specify order in which blocks are written to the schematic definition file and when to generate the `facing`
   directive.
@@ -2175,7 +2183,7 @@ Note: the bug fixed in this release only affects the command line tool. The web 
 
 ### Changed
 
-* Changed [`ubind` function](doc/syntax/FUNCTIONS-70.markdown#instruction-unit-bind) to return the freshly bound unit.
+* Changed [`ubind` function](doc/syntax/FUNCTIONS-70.markdown#instruction-ubind-unit-bind) to return the freshly bound unit.
 * Changed [encoding of numeric values to mlog](doc/syntax/SYNTAX-0-BASICS.markdown#specifics-of-numeric-literals-in-mindustry-logic).
 
 ### Fixed
@@ -2223,7 +2231,7 @@ Note: the bug fixed in this release only affects the command line tool. The web 
   The value assigned must be a compile-time constant expression.
 * Added [compiler directives](doc/syntax/SYNTAX-5-OTHER.markdown) (`#set`): optimization and target instruction set
   can be now set from the web app compiler.
-* Support for the new [`setprop` world processor instruction](doc/syntax/FUNCTIONS-70.markdown#instruction-set-prop)
+* Support for the new [`setprop` world processor instruction](doc/syntax/FUNCTIONS-70.markdown#instruction-setprop-set-prop)
   available in Mindustry v143.
 
 ### Changed

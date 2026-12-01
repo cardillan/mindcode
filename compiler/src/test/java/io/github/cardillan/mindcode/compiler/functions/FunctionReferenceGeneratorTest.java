@@ -17,17 +17,12 @@ import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.stream.Collectors;
 
-import static io.github.cardillan.mindcode.logic.opcodes.ProcessorType.*;
+import static io.github.cardillan.mindcode.logic.opcodes.ProcessorType.W;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @NullMarked
 public class FunctionReferenceGeneratorTest extends AbstractFunctionMapperTest {
-
-    private static final List<Tuple2<String, ProcessorType>> processorTypes = List.of(
-            Tuple2.of("Micro Processor, Logic Processor and Hyper Processor", MICRO_PROCESSOR),
-            Tuple2.of("World Processor", WORLD_PROCESSOR)
-    );
 
     private static final String SYNTAX_REL_PATH = ".." + File.separatorChar + "doc" + File.separatorChar + "syntax" + File.separatorChar;
 
@@ -93,6 +88,22 @@ public class FunctionReferenceGeneratorTest extends AbstractFunctionMapperTest {
         createFunctionReference(ProcessorVersion.V8C);
     }
 
+    private List<Tuple2<Opcode, Category>> getInstructions(InstructionProcessor processor, List<FunctionSample> samples) {
+        return processor.getMetadata().getAllLogicStatements().stream()
+                .map(s -> Tuple2.of(Opcode.fromOpcode(s.opcode()), findCategory(s.categoryName())))
+                .filter(s -> samples.stream().anyMatch(v -> v.instruction().getOpcode() == s.e1()))
+                .sorted(Tuple2.comparingFromRight(Opcode::getOpcode, c -> c))
+                .toList();
+    }
+
+    private Category findCategory(String name) {
+        try {
+            return name.isEmpty() ? Category.unknown : Category.valueOf(name);
+        } catch (IllegalArgumentException ex) {
+            throw new RuntimeException("Illegal category " + name);
+        }
+    }
+
     private void createFunctionReference(ProcessorVersion version) throws IOException {
         assertTrue(new File(SYNTAX_REL_PATH + "SYNTAX.markdown").isFile());
         InstructionProcessor processor = InstructionProcessorFactory.getInstructionProcessor(version, W, new StandardNameCreator(false));
@@ -107,45 +118,38 @@ public class FunctionReferenceGeneratorTest extends AbstractFunctionMapperTest {
             w.println("# Index");
             w.println();
 
-            for (Tuple2<String, ProcessorType> entry : processorTypes) {
-                ProcessorType type = entry.e2();
-                if (version == ProcessorVersion.V6 && type == WORLD_PROCESSOR) break;
+            List<Tuple2<Opcode, Category>> instructions = getInstructions(processor, samples);
 
-                w.println("* " + entry.e1());
+            Category lastCategory = null;
+            for (Tuple2<Opcode, Category> instruction : instructions) {
+                Opcode opcode = instruction.e1();
+                Category category = instruction.e2();
 
-                for (Opcode opcode : Opcode.values()) {
-                    // Does this opcode exist in type?
-                    if (samples.stream().noneMatch(v -> v.type() == type && v.instruction().getOpcode() == opcode)) {
-                        continue;
-                    }
-                    w.println("  * [Instruction `" + instructionName(opcode) + "`](#instruction-" + linkify(opcode) + ")");
+                if (category != lastCategory) {
+                    lastCategory = category;
+                    w.println("* " + category.title);
                 }
+
+                w.println("  * [Instruction " + instructionName(opcode) + "](#instruction-" + linkify(opcode) + ")");
             }
 
-            for (Tuple2<String, ProcessorType> entry : processorTypes) {
-                ProcessorType type = entry.e2();
-                boolean first = true;
+            lastCategory = null;
+            for (Tuple2<Opcode, Category> instruction : instructions) {
+                Opcode opcode = instruction.e1();
+                Category category = instruction.e2();
 
-                for (Opcode opcode : Opcode.values()) {
-                    // Does this opcode exist in type?
-                    if (samples.stream().noneMatch(v -> v.type() == type && v.instruction().getOpcode() == opcode)) {
-                        continue;
-                    }
-
-                    if (first) {
+                if (category != lastCategory) {
+                    lastCategory = category;
+                    w.println();
+                    w.println("# " + category.title);
+                    if (category == Category.world) {
                         w.println();
-                        w.println("# " + entry.e1());
-                        w.println();
-                        if (type == WORLD_PROCESSOR) {
-                            w.println("These instructions are only available to the World Processor,");
-                            w.println("which can be placed in custom-created levels in Mindustry 7 or higher.");
-                            w.println();
-                        }
-                        first = false;
+                        w.println("These instructions are only available to the World Processor,");
+                        w.println("which can be placed in map editor or sandbox in Mindustry 7 or higher.");
                     }
-
-                    printOpcode(processor, w, opcode, samples);
                 }
+
+                printOpcode(processor, w, opcode, samples);
             }
 
             int prev = 2 * version.ordinal() - 2;
@@ -164,7 +168,8 @@ public class FunctionReferenceGeneratorTest extends AbstractFunctionMapperTest {
     private String opcodeHint(InstructionProcessor processor, Opcode opcode) {
         return processor.getMetadata().getLogicStatementByOpcode(opcode.getOpcode())
                 .map(statement -> statement.hint()
-                        .replaceAll("\\[\\w*]", "")
+                        .replaceAll("\\[accent]([^\\[]+)\\[]", "**$1**")
+                        .replaceAll("([\\[\\]])", "\\\\$1")
                         .replaceAll("(@\\w+|true|false|null)", "`$1`")
                         .replaceAll("(?s)Example:\n(.*)", "Example:\n```\n$1\n```")
                 ).orElse("");
@@ -176,7 +181,7 @@ public class FunctionReferenceGeneratorTest extends AbstractFunctionMapperTest {
         }
 
         w.println();
-        w.println("## Instruction `" + instructionName(opcode) + "`");
+        w.println("## Instruction " + instructionName(opcode));
         w.println();
         w.println(opcodeHint(processor, opcode));
         w.println();
@@ -227,7 +232,8 @@ public class FunctionReferenceGeneratorTest extends AbstractFunctionMapperTest {
 
     private static String instructionName(Opcode opcode) {
         String s = opcode.getName();
-        StringBuilder result = new StringBuilder(s.length() + 3);
+        StringBuilder result = new StringBuilder(2 * s.length() + 10)
+                .append('`').append(opcode.getOpcode()).append("` (");
 
         for (int i = 0; i < s.length(); ++i) {
             char c = s.charAt(i);
@@ -238,14 +244,35 @@ public class FunctionReferenceGeneratorTest extends AbstractFunctionMapperTest {
             result.append(c);
         }
 
-        return result.toString();
+        return result.append(")").toString();
     }
 
     private static String linkify(Opcode opcode) {
-        return instructionName(opcode).toLowerCase().replace(' ', '-');
+        return instructionName(opcode).toLowerCase().replaceAll("[`()]", "").replace(' ', '-');
     }
 
     private static String yrueiDocsLink(Opcode opcode) {
         return "https://yrueii.github.io/MlogDocs/#" + linkify(opcode);
+    }
+
+    private enum Category {
+        io          ("Input & Output"),
+        block       ("Block Control"),
+        operation   ("Operations"),
+        control     ("Flow Control"),
+        unit        ("Unit Control"),
+        world       ("World"),
+        unknown     ("Processor instructions"),
+        ;
+
+        final String title;
+
+        Category(String title) {
+            this.title = title;
+        }
+
+        public String getTitle() {
+            return title;
+        }
     }
 }

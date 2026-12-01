@@ -271,13 +271,13 @@ When a main or local variable has the same name as a global variable, the global
 
 ## Built-in variables
 
-Mindcode provides several built-in variables, all representing various _dynamic arrays_. List iteration loops and index-based access are supported on these arrays. Declaring another variable (global or local) with the same name shadows the built-in one. 
+Mindcode provides several built-in variables, all representing various _dynamic arrays_. List iteration loops and index-based access are supported on these arrays. Declaring another variable (global or local) with the same name shadows the built-in one.
 
 | Array       | Content                                |
 |-------------|----------------------------------------|
 | `links`     | blocks linked to the current processor |
 | `items`     | all Serpulo items                      |
-| `allItems`  | all items                              | 
+| `allItems`  | all items                              |
 | `unitTypes` | all unit types                         |
 | `liquids`   | all liquids                            |
 | `blocks`    | all blocks                             |
@@ -385,7 +385,7 @@ $a[5 .. 8];             // Elements 5 to 8 of an external array
 a[1 ... 10];            // All but the first element of an internal array
 ```
 
-Dynamic arrays do not support subarrays.  
+Dynamic arrays do not support subarrays.
 
 # Variable declarations
 
@@ -492,7 +492,7 @@ Can be used with the `debug`, `export` or `remote` modifier, or without a storag
 
 By using the `mlog` modifier, it is possible to specify the mlog name of the variable or array elements, as stored in the current or remote processor. The name(s) must be specified as a list of constant string expressions enclosed in parentheses, or as a single specification of a lookup type (in case of arrays). Only names representing valid mlog variables according to the compilation target are allowed.
 
-The `mlog` modifier doesn't change where the variable is stored, only specifies the name or names under which the variable or array elements are repesented in mlog.  
+The `mlog` modifier doesn't change where the variable is stored, only specifies the name or names under which the variable or array elements are repesented in mlog.
 Specifying an mlog name is useful when accessing the variable indirectly, by the current or other processors.
 
 > [!NOTE]
@@ -541,7 +541,7 @@ Can be used with the `export`, `external`, `linked` or `remote` modifier, or wit
 
 The `noinit` modifier can be used with `export`, `external` or `remote` modifiers for two purposes:
 
-* To suppress the "uninitialized variable" warning for the declared variable. Uninitialized global variables retain the last value assigned to them in the last iteration of the program.
+* To suppress the "uninitialized variable" warning for the declared variable. Uninitialized global variables retain the last value assigned to them in the last iteration of the program. The value of uninitialized local variables is undefined. The modifier should only be used with local variables to suppress the "uninitialized variable" warning when the variable is actually initialized on all codepaths and the compiler just isn't smart enough to detect it.
 * When used with the `cached` modifier, the initial value of the variable is not read from the external memory or remote processor at all; the variable only allows writing new values to the memory/processor.
 
 Cached `noinit` variables are useful for a sending side of a unidirectional communication between processors in situations where the variable is also read locally, and is read more often than it is written to. The variable is read without any performance penalty, but all the writes are automatically propagated to the external memory.
@@ -618,7 +618,7 @@ A constant declaration must specify an initial value for the variable/array. The
 Additionally, the following values can be used with some limitations:
 
 * mlog keywords: can be assigned to constant parameters or variables but not to constant arrays,
-* formattable string literals: cannot be assigned to constant variables or arrays directly, but can be passed as arguments to `const` parameters of inline functions.  
+* formattable string literals: cannot be assigned to constant variables or arrays directly, but can be passed as arguments to `const` parameters of inline functions.
 
 Example:
 
@@ -1465,7 +1465,7 @@ end;
 
 ## Debug variables
 
-Debug variables are meant to help with debugging your code. They only exist in the debug build (when setting the [`debug` compiler option](SYNTAX-5-OTHER.markdown#option-debug) to `true`). 
+Debug variables are meant to help with debugging your code. They only exist in the debug build (when setting the [`debug` compiler option](SYNTAX-5-OTHER.markdown#option-debug) to `true`).
 
 It is only possible to write values to debug variables, which can then be inspected on the **Vars** screen. Using a value of a `debug` variable in any other way is not possible in Mindcode — for example, the following code doesn't compile (regardless of the value of the `debug` option):
 
@@ -1842,7 +1842,7 @@ Function parameters are valid within the scope of the entire function and are al
 
 # Dynamic linking to blocks
 
-Mindustry Logic provides functions which allow you to access linked blocks, or even blocks not linked to the processor, dynamically through the [`getlink()`](FUNCTIONS-80.markdown#instruction-get-link), [`ulocate()`](FUNCTIONS-80.markdown#instruction-unit-locate) and other functions.
+Mindustry Logic provides functions which allow you to access linked blocks, or even blocks not linked to the processor, dynamically through the [`getlink()`](FUNCTIONS-80.markdown#instruction-getlink-get-link), [`ulocate()`](FUNCTIONS-80.markdown#instruction-ulocate-unit-locate) and other functions.
 
 These functions return a reference to a block. This reference can be stored in a regular variable, which can then be used to perform operations on the block in the same way as linked variables:
 

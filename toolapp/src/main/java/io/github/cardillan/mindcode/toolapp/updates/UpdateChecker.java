@@ -3,6 +3,7 @@ package io.github.cardillan.mindcode.toolapp.updates;
 import dev.dirs.ProjectDirectories;
 import io.github.cardillan.mindcode.Version;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -23,84 +24,96 @@ public class UpdateChecker {
     private static final Preferences PREFS = Preferences.userNodeForPackage(UpdateChecker.class);
     private static final String KEY_NEXT_UPDATE = "next_update";
 
-    /// @return the message to display to the user
-    public static String checkForUpdates() {
+    public static void checkForUpdates(boolean force) {
+        Path cachedFilePath = getCachedReleaseFile(force);
+        if (cachedFilePath == null) return;
+
+        if (force) {
+            try {
+                updateReleases(cachedFilePath);
+                System.out.println(generateMessage(cachedFilePath, true));
+            } catch (Exception e) {
+                System.err.println("Error downloading release information: " + e.getMessage());
+            }
+        } else {
+            System.out.println(generateMessage(cachedFilePath, false));
+
+            long nextUpdateCheckTime = PREFS.getLong(KEY_NEXT_UPDATE, 0);
+            if (System.currentTimeMillis() > nextUpdateCheckTime) {
+                // Check again in two hours
+                PREFS.putLong(KEY_NEXT_UPDATE, System.currentTimeMillis() + 2 * 3_600_000);
+                Thread thread = new Thread(() -> updateReleases(cachedFilePath), "update-checker");
+                thread.setDaemon(true);
+                thread.start();
+            }
+        }
+    }
+
+    private static @Nullable Path getCachedReleaseFile(boolean showErrors) {
         ProjectDirectories dirs = ProjectDirectories.from(null, "cardillan", "mindcode");
-        String cacheDir = dirs.cacheDir;
-        if (cacheDir == null || cacheDir.isEmpty() || !createDirectory(cacheDir)) return "";
-
-        Path cachedFilePath = Path.of(cacheDir, "releases.json");
-        String message = generateMessage(cachedFilePath);
-
-        long nextUpdateCheckTime = PREFS.getLong(KEY_NEXT_UPDATE, 0);
-        if (System.currentTimeMillis() > nextUpdateCheckTime) {
-            // Check again in two hours
-            PREFS.putLong(KEY_NEXT_UPDATE, System.currentTimeMillis() + 2 * 3_600_000);
-
-            Thread thread = new Thread(() -> {
-                HttpURLConnection connection = null;
-
-                try {
-                    connection = (HttpURLConnection) URI.create(URL).toURL().openConnection();
-                    connection.setRequestMethod("POST");
-                    connection.setConnectTimeout(3_000);
-                    connection.setReadTimeout(5_000);
-                    connection.setDoOutput(true);
-                    connection.setRequestProperty("Content-Type", "application/json");
-                    connection.setRequestProperty("Accept", "application/json");
-
-                    String requestBody = """
-                            {"version":"%s"}
-                            """.formatted(getIdentification());
-
-                    try (OutputStream out = connection.getOutputStream()) {
-                        out.write(requestBody.getBytes(StandardCharsets.UTF_8));
-                    }
-
-                    int status = connection.getResponseCode();
-
-                    if (status == HttpURLConnection.HTTP_OK) {
-                        try (InputStream in = connection.getInputStream()) {
-                            Files.createDirectories(cachedFilePath.getParent());
-                            Files.copy(in, cachedFilePath, StandardCopyOption.REPLACE_EXISTING);
-                        }
-
-                        // Success: reschedule the next attempt at twelve hours from now
-                        PREFS.putLong(KEY_NEXT_UPDATE, System.currentTimeMillis() + 12 * 3_600_000);
-                    }
-                } catch (IOException e) {
-                    // Update check failed or timed out.
-                } finally {
-                    if (connection != null) {
-                        connection.disconnect();
-                    }
-                }
-            }, "update-checker");
-
-            thread.setDaemon(true);
-            thread.start();
+        if (dirs.cacheDir == null || dirs.cacheDir.isEmpty()) {
+            if (showErrors) System.err.println("Cannot locate cache directory.");
+            return null;
         }
 
-        return message;
+        try {
+            Files.createDirectories(Path.of(dirs.cacheDir));
+            return Path.of(dirs.cacheDir, "releases.json");
+        } catch (IOException e) {
+            if (showErrors) System.err.println("Cannot create cache directory '" + dirs.cacheDir + "':" + e.getMessage());
+            return null;
+        }
     }
 
     private static String getIdentification() {
-        String identification = System.getenv("MINDCODE_IDENTIFICATION");
-        return identification == null
+        String suffix = System.getenv("MINDCODE_IDENTIFICATION");
+        return suffix == null
                 ? Version.getVersion()
-                : Version.getVersion() + "-" + identification.substring(0, Math.min(identification.length(), 10));
+                : Version.getVersion() + "-" + suffix.substring(0, Math.min(suffix.length(), 10));
     }
 
-    private static boolean createDirectory(String path) {
+    private static void updateReleases(Path cachedFilePath) {
+        HttpURLConnection connection = null;
+
         try {
-            Files.createDirectories(Path.of(path));
-            return true;
+            connection = (HttpURLConnection) URI.create(URL).toURL().openConnection();
+            connection.setRequestMethod("POST");
+            connection.setConnectTimeout(3_000);
+            connection.setReadTimeout(5_000);
+            connection.setDoOutput(true);
+            connection.setRequestProperty("Content-Type", "application/json");
+            connection.setRequestProperty("Accept", "application/json");
+
+            String requestBody = """
+                            {"version":"%s"}
+                            """.formatted(getIdentification());
+
+            try (OutputStream out = connection.getOutputStream()) {
+                out.write(requestBody.getBytes(StandardCharsets.UTF_8));
+            }
+
+            int status = connection.getResponseCode();
+
+            if (status == HttpURLConnection.HTTP_OK) {
+                try (InputStream in = connection.getInputStream()) {
+                    Files.createDirectories(cachedFilePath.getParent());
+                    Files.copy(in, cachedFilePath, StandardCopyOption.REPLACE_EXISTING);
+                }
+
+                // Success: reschedule the next attempt at twelve hours from now
+                PREFS.putLong(KEY_NEXT_UPDATE, System.currentTimeMillis() + 12 * 3_600_000);
+            }
         } catch (IOException e) {
-            return false;
+            throw new RuntimeException(e);
+        } finally {
+            if (connection != null) {
+                connection.disconnect();
+            }
         }
     }
 
-    private static String generateMessage(Path cachedFilePath) {
+    private static String generateMessage(Path cachedFilePath, boolean forced) {
+        String notFound = forced ? "No new versions available." : "";
         try {
             Releases releases = Releases.read(cachedFilePath);
 
@@ -112,12 +125,15 @@ public class UpdateChecker {
                         .map(Release::importance)
                         .max(Comparator.naturalOrder())
                         .map(importance -> createMessage(importance, current, latest.version()))
-                        .orElse("");
+                        .orElse(notFound);
             }
-        } catch (IOException ignore) {
+        } catch (IOException e) {
+            if (forced) {
+                System.err.println("Error reading file " + cachedFilePath + ": " + e.getMessage());
+            }
         }
 
-        return "";
+        return notFound;
     }
 
     private static String createMessage(ReleaseImportance importance, Version current, Version latest) {

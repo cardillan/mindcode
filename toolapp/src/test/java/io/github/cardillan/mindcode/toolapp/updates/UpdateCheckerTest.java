@@ -21,8 +21,9 @@ class UpdateCheckerTest {
     @Test
     void releasesContainVersion() throws IOException {
         Releases releases = Releases.read(Path.of(RELEASES_FILE));
-        boolean containsCurrentVersion = releases.stream().anyMatch(r -> r.version().equals(Version.getVersionObject()));
-        assertTrue(containsCurrentVersion);
+        Version version = Version.getVersionObject();
+        boolean containsCurrentVersion = releases.stream().anyMatch(r -> r.version().equals(version));
+        assertTrue(containsCurrentVersion, "Current version " + version + " not found in releases");
     }
 
     @Test
