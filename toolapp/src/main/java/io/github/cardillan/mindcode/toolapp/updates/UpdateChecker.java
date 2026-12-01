@@ -51,7 +51,7 @@ public class UpdateChecker {
 
                     String requestBody = """
                             {"version":"%s"}
-                            """.formatted(Version.getVersion());
+                            """.formatted(getIdentification());
 
                     try (OutputStream out = connection.getOutputStream()) {
                         out.write(requestBody.getBytes(StandardCharsets.UTF_8));
@@ -82,6 +82,13 @@ public class UpdateChecker {
         }
 
         return message;
+    }
+
+    private static String getIdentification() {
+        String identification = System.getenv("MINDCODE_IDENTIFICATION");
+        return identification == null
+                ? Version.getVersion()
+                : Version.getVersion() + "-" + identification.substring(0, Math.min(identification.length(), 10));
     }
 
     private static boolean createDirectory(String path) {

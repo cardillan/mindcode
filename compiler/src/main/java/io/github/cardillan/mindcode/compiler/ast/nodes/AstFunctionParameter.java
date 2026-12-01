@@ -75,7 +75,7 @@ public class AstFunctionParameter extends AstFragment {
     }
 
     public boolean isCompulsory() {
-        return isInput();
+        return isInput() || isReference();
     }
 
     public boolean isOptional() {
