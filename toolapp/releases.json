@@ -1,6 +1,14 @@
 {
   "releases": [
     {
+      "version": "3.21.4",
+      "importance": "recommended",
+      "features": [
+        "Fix: insufficient values for iterators reported in unused functions using varargs",
+        "Fix: out-of-bounds compiler errors generated for array access in unreachable code"
+      ]
+    },
+    {
       "version": "3.21.3",
       "importance": "recommended",
       "features": [
