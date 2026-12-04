@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ### Fixed
 
+* Fixed insufficient values for iterators being reported in unused functions using varargs.
 * Fixed out-of-bounds compiler errors being generated for array access in unreachable code.
 
 ## 3.21.3 – 2026-12-01

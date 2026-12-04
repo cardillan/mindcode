@@ -666,7 +666,7 @@ public class ForEachLoopStatementsBuilder extends AbstractLoopBuilder implements
             if (values.isEmpty()) {
                 if (omitErrors) return INACTIVE_VALUE;
 
-                if (missing == 0) {
+                if (missing == 0 && assembler.isActive()) {
                     error(sourcePosition(), ERR.FOR_EACH_WRONG_NUMBER_OF_VALUES, consumedValues, iterators.size());
                 }
                 missing++;
@@ -724,7 +724,7 @@ public class ForEachLoopStatementsBuilder extends AbstractLoopBuilder implements
         }
 
         void generateMessage() {
-            if (missing > 0) {
+            if (missing > 0 && assembler.isActive()) {
                 error(sourcePosition(), ERR.FOR_EACH_UNBALANCED_GROUPS, consumedValues, consumedValues + missing);
             }
         }
