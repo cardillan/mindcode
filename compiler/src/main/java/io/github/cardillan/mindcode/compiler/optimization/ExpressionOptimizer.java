@@ -10,7 +10,6 @@ import io.github.cardillan.mindcode.logic.arguments.*;
 import io.github.cardillan.mindcode.logic.instructions.*;
 import io.github.cardillan.mindcode.logic.mimex.MindustryContent;
 import io.github.cardillan.mindcode.logic.opcodes.Opcode;
-import io.github.cardillan.mindcode.messages.ERR;
 import io.github.cardillan.mindcode.profile.BuiltinEvaluation;
 import io.github.cardillan.mindcode.util.Tuple2;
 import org.jspecify.annotations.NullMarked;
@@ -317,17 +316,12 @@ class ExpressionOptimizer extends BaseOptimizer {
 
     private void processReadArrInstruction(LogicIterator logicIterator, ReadArrInstruction ix) {
         ArrayStore arrayStore = ix.getArray().getArrayStore();
-        if (ix.getIndex().isNumericConstant() && arrayStore.optimizeElementAccess()) {
-            if (!ix.getIndex().isLong()) {
-                error(ix.getIndex().sourcePosition(), ERR.ARRAY_NON_INTEGER_INDEX);
-            } else if (ix.getIndex().getIntValue() < 0 || ix.getIndex().getIntValue() >= arrayStore.size()) {
-                error(ix.getIndex().sourcePosition(), ERR.ARRAY_INDEX_OUT_OF_BOUNDS, arrayStore.size() - 1);
-            } else {
-                LocalContextfulInstructionsCreator creator = new LocalContextfulInstructionsCreator(instructionProcessor,
-                        ix.getAstContext(), logicIterator::add);
-                logicIterator.remove();
-                arrayStore.getElement(creator, ix.getIndex().getIntValue()).readValue(creator, ix.getResult());
-            }
+        if (ix.getIndex().isNumericConstant() && arrayStore.optimizeElementAccess() && ix.getIndex().isLong()
+                && ix.getIndex().getIntValue() >= 0 && ix.getIndex().getIntValue() < arrayStore.size()) {
+            LocalContextfulInstructionsCreator creator = new LocalContextfulInstructionsCreator(instructionProcessor,
+                    ix.getAstContext(), logicIterator::add);
+            logicIterator.remove();
+            arrayStore.getElement(creator, ix.getIndex().getIntValue()).readValue(creator, ix.getResult());
         }
     }
 
@@ -424,17 +418,12 @@ class ExpressionOptimizer extends BaseOptimizer {
 
     private void processWriteArrInstruction(LogicIterator logicIterator, WriteArrInstruction ix) {
         ArrayStore arrayStore = ix.getArray().getArrayStore();
-        if (ix.getIndex().isNumericConstant() && arrayStore.optimizeElementAccess()) {
-            if (!ix.getIndex().isLong()) {
-                error(ix.getIndex().sourcePosition(), ERR.ARRAY_NON_INTEGER_INDEX);
-            } else if (ix.getIndex().getIntValue() < 0 || ix.getIndex().getIntValue() >= arrayStore.size()) {
-                error(ix.getIndex().sourcePosition(), ERR.ARRAY_INDEX_OUT_OF_BOUNDS, arrayStore.size() - 1);
-            } else {
-                LocalContextfulInstructionsCreator creator = new LocalContextfulInstructionsCreator(instructionProcessor,
-                        ix.getAstContext(), logicIterator::add);
-                logicIterator.remove();
-                arrayStore.getElement(creator, ix.getIndex().getIntValue()).setValue(creator, ix.getValue());
-            }
+        if (ix.getIndex().isNumericConstant() && arrayStore.optimizeElementAccess() && ix.getIndex().isLong()
+                && ix.getIndex().getIntValue() >= 0 && ix.getIndex().getIntValue() < arrayStore.size()) {
+            LocalContextfulInstructionsCreator creator = new LocalContextfulInstructionsCreator(instructionProcessor,
+                    ix.getAstContext(), logicIterator::add);
+            logicIterator.remove();
+            arrayStore.getElement(creator, ix.getIndex().getIntValue()).setValue(creator, ix.getValue());
         }
     }
 }

@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project now adheres to [Semantic Versioning](https://semver.org/).
 
+## 3.21.4 – 2026-12-04
+
+### Fixed
+
+* Fixed out-of-bounds compiler errors being generated for array access in unreachable code.
+
 ## 3.21.3 – 2026-12-01
 
 ### Fixed
