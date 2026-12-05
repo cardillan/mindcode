@@ -7,6 +7,7 @@ import io.github.cardillan.mindcode.logic.instructions.LogicInstruction;
 import io.github.cardillan.mindcode.logic.instructions.PushOrPopInstruction;
 import io.github.cardillan.mindcode.logic.instructions.SetInstruction;
 import io.github.cardillan.mindcode.logic.opcodes.InstructionParameterType;
+import io.github.cardillan.mindcode.logic.opcodes.Opcode;
 import io.github.cardillan.mindcode.logic.opcodes.TypedArgument;
 import org.jspecify.annotations.NullMarked;
 
@@ -93,9 +94,12 @@ class TempVariableEliminator extends BaseOptimizer {
         return replaced;
     }
 
+    private static final EnumSet<Opcode> PRESERVED_OPCODES = EnumSet.of(Opcode.READ,
+            Opcode.SET, Opcode.OP, Opcode.SELECT, Opcode.LOOKUP, Opcode.PACKCOLOR, Opcode.SENSOR);
+
     private void replaceUnusedOutputs(Set<LogicArgument> inputTempVariables, LogicIterator iterator) {
         LogicInstruction instruction = iterator.next();
-        if (instruction.getOutputs() > 0) {
+        if (instruction.getOutputs() > 0 && !PRESERVED_OPCODES.contains(instruction.getOpcode())) {
             List<LogicArgument> unusedTemps = instruction.outputArgumentsStream()
                     .filter(LogicArgument::isTemporaryVariable)
                     .filter(var -> !inputTempVariables.contains(var))

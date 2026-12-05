@@ -116,8 +116,8 @@ class TempVariableEliminatorTest extends AbstractOptimizerTest<TempVariableElimi
                         createInstruction(SET, tmp0, b)
                 ),
                 List.of(
-                        createInstruction(SET, unused, a),
-                        createInstruction(SET, unused, b)
+                        createInstruction(SET, tmp(0), ":a"),
+                        createInstruction(SET, tmp(0), ":b")
                 )
         );
     }
@@ -130,8 +130,8 @@ class TempVariableEliminatorTest extends AbstractOptimizerTest<TempVariableElimi
                         createInstruction(SET, result, tmp0)
                 ),
                 List.of(
-                        createInstruction(SENSOR, unused, vault1, tmp0),
-                        createInstruction(SET, result, tmp0)
+                        createInstruction(SENSOR, tmp(1), "vault1", tmp(0)),
+                        createInstruction(SET, ":result", tmp(0))
                 )
         );
     }

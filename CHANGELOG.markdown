@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project now adheres to [Semantic Versioning](https://semver.org/).
 
+## 3.21.5 – 2026-12-05
+
+### Fixed
+
+* Fixed Temp Variable Elimination possibly replacing unused output variables in `set` and similar instructions with `0`, resulting in emulator errors.
+
 ## 3.21.4 – 2026-12-04
 
 ### Fixed
