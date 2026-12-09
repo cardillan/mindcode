@@ -1,10 +1,18 @@
 {
   "releases": [
     {
+      "version": "3.21.6",
+      "importance": "recommended",
+      "features": [
+        "Fix: error while decompiling a schematic containing the `command` configuration",
+        "Fix: the parser failing on mlog files larger than the code size limit even when `err-parse-error` was set to `false`"
+      ]
+    },
+    {
       "version": "3.21.5",
       "importance": "recommended",
       "features": [
-        "Fix: Temp Variable Elimination possibly replacing unused output variables in `set` and similar instructions with `0`, resulting in emulator errors."
+        "Fix: Temp Variable Elimination possibly replacing unused output variables in `set` and similar instructions with `0`, resulting in emulator errors"
       ]
     },
     {
