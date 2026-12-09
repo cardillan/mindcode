@@ -17,7 +17,7 @@ public enum ContentType {
     UNIT(6, true),
     WEATHER(7),
     TEAM(15, true),
-    UNIT_COMMAND(16),
+    UNIT_COMMAND(16, true),
     UNIT_STANCE(17),
     LACCESS,
     LVAR,

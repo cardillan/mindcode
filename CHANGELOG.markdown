@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project now adheres to [Semantic Versioning](https://semver.org/).
 
+## 3.21.6 – Unreleased
+
+### Fixed
+
+* Fixed an error while decompiling a schematic containing the `command` configuration.
+
 ## 3.21.5 – 2026-12-05
 
 ### Fixed

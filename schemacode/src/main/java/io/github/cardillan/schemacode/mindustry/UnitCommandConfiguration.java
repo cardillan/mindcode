@@ -21,7 +21,7 @@ public final class UnitCommandConfiguration implements Configuration {
         return unitCommand.name();
     }
 
-    private static UnitCommandConfiguration forUnitCommand(UnitCommand unitCommand) {
+    public static UnitCommandConfiguration forUnitCommand(UnitCommand unitCommand) {
         return unitCommand == null ? null : new UnitCommandConfiguration(unitCommand);
     }
 

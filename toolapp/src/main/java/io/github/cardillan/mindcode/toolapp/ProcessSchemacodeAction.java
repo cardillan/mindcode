@@ -216,6 +216,7 @@ public class ProcessSchemacodeAction extends ActionHandler {
                 switch (command) {
                     case UPDATE -> mlogWatcherClient.updateSchematic(SchematicsIO.encode(schematic), true);
                     case ADD -> mlogWatcherClient.updateSchematic(SchematicsIO.encode(schematic), false);
+                    case EXTRACT -> { /* do nothing */ }
                     case null, default -> throw new IllegalArgumentException("Invalid value for --watcher: " + arguments.get("watcher"));
                 }
             }

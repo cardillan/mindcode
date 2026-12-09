@@ -262,7 +262,7 @@ public class SchematicsIO {
                 b = stream.readByte();
                 ContentType contentType = ContentType.byId(b);
                 if (contentType == null || !contentType.hasLookup) {
-                    throw new UnsupportedOperationException("Unsupported item type ID " + b);
+                    throw new UnsupportedOperationException("Unsupported content type ID " + b);
                 }
 
                 int id = stream.readShort();
@@ -272,6 +272,7 @@ public class SchematicsIO {
                     case BLOCK  -> BlockConfiguration.forBlockType((BlockType) mindustryContent);
                     case LIQUID -> LiquidConfiguration.forLiquid((Liquid) mindustryContent);
                     case UNIT   -> UnitConfiguration.forUnit((Unit) mindustryContent);
+                    case UNIT_COMMAND -> UnitCommandConfiguration.forUnitCommand((UnitCommand) mindustryContent);
                     default     -> throw new UnsupportedOperationException("Unsupported item type " + contentType);
                 });
             }

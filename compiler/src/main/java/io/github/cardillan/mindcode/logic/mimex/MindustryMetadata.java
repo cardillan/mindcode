@@ -437,6 +437,7 @@ public class MindustryMetadata {
             case ITEM -> getItemByName(name);
             case LIQUID -> getLiquidByName(name);
             case UNIT -> getUnitByName(name);
+            case UNIT_COMMAND -> getUnitCommandByName(name);
             default -> null;
         };
     }
@@ -448,6 +449,7 @@ public class MindustryMetadata {
             case LIQUID -> getLiquidById(id);
             case TEAM -> getTeamById(id);
             case UNIT -> getUnitById(id);
+            case UNIT_COMMAND -> getUnitCommandById(id);
             case null, default -> null;
         };
     }
@@ -715,7 +717,6 @@ public class MindustryMetadata {
                     String[] columns = lines.get(i).split(";", -1);
                     list.add(create(columns));
                 }
-                @SuppressWarnings("NullableProblems")
                 Map<String, T> result = list.stream().filter(Objects::nonNull).collect(Collectors.toMap(this::mappingName,
                         t -> t, (a, _) -> a, LinkedHashMap::new));
                 createUnregistered().forEach(t -> result.putIfAbsent(mappingName(t), t));
