@@ -4,11 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project now adheres to [Semantic Versioning](https://semver.org/).
 
-## 3.21.6 – Unreleased
+## 3.21.6 – 2026-12-09
 
 ### Fixed
 
 * Fixed an error while decompiling a schematic containing the `command` configuration.
+* Fixed the parser failing on mlog files larger than the code size limit even when `err-parse-error` was set to `false`.
 
 ## 3.21.5 – 2026-12-05
 

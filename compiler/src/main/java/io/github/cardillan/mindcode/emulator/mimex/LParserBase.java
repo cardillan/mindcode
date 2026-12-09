@@ -217,7 +217,6 @@ public abstract class LParserBase implements LParser {
 
         if (UtfUtils.utf8Length(chars) > Globals.MAX_MLOG_BYTE_LENGTH) {
             error("Mlog file too long. Max length: %,d bytes", Globals.MAX_MLOG_BYTE_LENGTH);
-            return List.of();
         }
 
         while (pos < chars.length) {
