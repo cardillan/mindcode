@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project now adheres to [Semantic Versioning](https://semver.org/).
 
+## 3.21.7 – 2026-12-11
+
+### Fixed
+
+* Fixed another out-of-bounds compiler errors being generated for array access in unreachable code.
+
+### Changed
+
+* The emulator writes the output of `log` and `systemlog` instructions to `stderr`.
+
 ## 3.21.6 – 2026-12-09
 
 ### Fixed

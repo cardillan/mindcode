@@ -5,7 +5,6 @@ import io.github.cardillan.mindcode.compiler.optimization.DataFlowVariableStates
 import io.github.cardillan.mindcode.compiler.optimization.OptimizationContext.LogicIterator;
 import io.github.cardillan.mindcode.logic.arguments.*;
 import io.github.cardillan.mindcode.logic.instructions.*;
-import io.github.cardillan.mindcode.messages.ERR;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
@@ -41,10 +40,10 @@ class JumpNormalizer extends BaseOptimizer {
                         LogicLiteral high = expressionEvaluator.evaluate(ix.sourcePosition(), ix.getUpperCondition().toOperation(), ix.getValue(), ix.getUpperBound());
                         if (low == LogicBoolean.TRUE && high == LogicBoolean.TRUE) {
                             iterator.set(createEmpty(ix.getAstContext()));
-                        } else if (low == LogicBoolean.FALSE || high == LogicBoolean.FALSE) {
-                            ix.setRuntimeError();
-                            error(ix.sourcePosition(), ERR.RUNTIME_CHECK_FAILED,
-                                    ix.getMessage().format(instructionProcessor), ix.getValue().format(instructionProcessor));
+//                        } else if (low == LogicBoolean.FALSE || high == LogicBoolean.FALSE) {
+//                            ix.setRuntimeError();
+//                            error(ix.sourcePosition(), ERR.RUNTIME_CHECK_FAILED,
+//                                    ix.getMessage().format(instructionProcessor), ix.getValue().format(instructionProcessor));
                         }
                     }
                     case JumpInstruction jump when jump.isConditional() -> {

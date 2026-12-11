@@ -708,7 +708,7 @@ public abstract class LExecutorBase implements LExecutor {
 
         @Override
         public void run() {
-            System.out.println(buildMessage("[" + Character.toUpperCase(level.charAt(0)) + "] " + print(category) + ": ", true, args.toArray()));
+            System.err.println(buildMessage("[" + Character.toUpperCase(level.charAt(0)) + "] " + print(category) + ": ", true, args.toArray()));
         }
     }
 
@@ -724,7 +724,7 @@ public abstract class LExecutorBase implements LExecutor {
 
         @Override
         public void run() {
-            System.out.println(buildMessage("[" + Character.toUpperCase(level.charAt(0)) + "] ", true, args.toArray()));
+            System.err.println(buildMessage("[" + Character.toUpperCase(level.charAt(0)) + "] ", true, args.toArray()));
         }
     }
     //</editor-fold>
