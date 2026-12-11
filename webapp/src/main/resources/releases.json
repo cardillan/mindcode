@@ -1,6 +1,14 @@
 {
   "releases": [
     {
+      "version": "3.21.7",
+      "importance": "recommended",
+      "features": [
+        "Redirected the output of `log` and `systemlog` instructions in the emulator to stderr",
+        "Fix: out-of-bounds compiler errors generated for array access in unreachable code"
+      ]
+    },
+    {
       "version": "3.21.6",
       "importance": "recommended",
       "features": [
