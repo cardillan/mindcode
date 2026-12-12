@@ -87,7 +87,7 @@ export interface Sample {
 export class ApiHandler {
 	private fetch: typeof fetch;
 
-	constructor(fetchImpl = fetch) {
+	constructor(fetchImpl = fetch.bind(globalThis)) {
 		this.fetch = fetchImpl;
 	}
 
