@@ -57,6 +57,7 @@
                                             </includes>
                                             <excludes>
                                                 <exclude>mindcode-webapp.jar</exclude>
+                                                <exclude>.flattened-pom.xml</exclude>
                                             </excludes>
                                         </fileset>
                                         <fileset>
