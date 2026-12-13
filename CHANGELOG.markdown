@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project now adheres to [Semantic Versioning](https://semver.org/).
 
+## 3.21.8 – 2026-12-13
+
+### Changed
+
+* **Breaking:** paths in the `require` directive are resolved relative to the file that contains them, instead of the base file path.
+
 ## 3.21.7 – 2026-12-11
 
 ### Fixed

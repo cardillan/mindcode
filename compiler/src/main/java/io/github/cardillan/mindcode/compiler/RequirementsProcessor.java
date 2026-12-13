@@ -42,19 +42,21 @@ public class RequirementsProcessor extends CompilerMessageEmitter {
         this.profile = profile;
     }
 
-    public @Nullable InputFile loadFile(AstRequire requirement) {
+    public @Nullable InputFile loadFile(InputFile inputFile, AstRequire requirement) {
+        String name = requirement.getName();
         if (requirement.isLibrary()) {
             return loadLibrary((AstRequireLibrary) requirement);
         } else if (inputFiles.hasPackagedFile(requirement.getName())) {
             // A packaged file is stored as a code snippet(s) in the main file
-            String name = requirement.getName();
             return inputFiles.registerFile(inputFiles.getBasePath().resolve(name),
                     inputFiles.getPackagedFile(name), packagedFileTranslator(name));
         } else if (profile.isWebApplication()) {
             error(requirement, ERR.REQUIRE_WEBAPP_EXT_UNSUPPORTED);
             return null;
         } else {
-            return loadFile((AstRequireFile) requirement, inputFiles.getBasePath().resolve(requirement.getName()));
+            Path basePath = inputFile.getPath().getParent();
+            return loadFileInternal((AstRequireFile) requirement,
+                    basePath == null ? inputFiles.getBasePath().resolve(name) : basePath.resolve(name));
         }
     }
 
@@ -63,7 +65,7 @@ public class RequirementsProcessor extends CompilerMessageEmitter {
         return p -> textOffset.apply(p, inputFiles.getMainInputFile());
     }
 
-    private @Nullable InputFile loadFile(AstRequireFile requirement, Path path) {
+    private @Nullable InputFile loadFileInternal(AstRequireFile requirement, Path path) {
         try {
             String code = Files.readString(path, StandardCharsets.UTF_8);
             return inputFiles.registerFile(path, code, SourcePositionTranslator.EMPTY);

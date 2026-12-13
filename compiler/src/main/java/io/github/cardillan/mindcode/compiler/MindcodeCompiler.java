@@ -244,7 +244,7 @@ public class MindcodeCompiler extends CompilerMessageEmitter implements AstBuild
 
                     // Requirements are added by the AstBuilder via AstBuilderContext
                     for (AstRequire requirement : requirements) {
-                        InputFile inputFile = requirementsProcessor.loadFile(requirement);
+                        InputFile inputFile = requirementsProcessor.loadFile(input.inputFile, requirement);
 
                         // Error (already reported) loading or resolving the file
                         if (inputFile == null) continue;
