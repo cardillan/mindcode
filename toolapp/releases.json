@@ -1,7 +1,7 @@
 {
   "releases": [
     {
-      "version": "3.21.7",
+      "version": "3.21.8",
       "importance": "optional",
       "features": [
         "Paths in the `require` directive are resolved relative to the file that contains them, instead of the base file path"
