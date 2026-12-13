@@ -2,6 +2,13 @@
   "releases": [
     {
       "version": "3.21.7",
+      "importance": "optional",
+      "features": [
+        "Paths in the `require` directive are resolved relative to the file that contains them, instead of the base file path"
+      ]
+    },
+    {
+      "version": "3.21.7",
       "importance": "recommended",
       "features": [
         "Redirected the output of `log` and `systemlog` instructions in the emulator to stderr",
