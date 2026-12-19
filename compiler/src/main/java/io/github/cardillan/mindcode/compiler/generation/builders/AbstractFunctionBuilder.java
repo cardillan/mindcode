@@ -1,10 +1,12 @@
 package io.github.cardillan.mindcode.compiler.generation.builders;
 
+import io.github.cardillan.mindcode.compiler.ast.nodes.AstAssignment;
 import io.github.cardillan.mindcode.compiler.ast.nodes.AstFunctionArgument;
 import io.github.cardillan.mindcode.compiler.ast.nodes.AstFunctionCall;
 import io.github.cardillan.mindcode.compiler.ast.nodes.AstIdentifier;
 import io.github.cardillan.mindcode.compiler.generation.AbstractCodeBuilder;
 import io.github.cardillan.mindcode.compiler.generation.variables.*;
+import io.github.cardillan.mindcode.logic.arguments.LogicVariable;
 import io.github.cardillan.mindcode.logic.arguments.LogicVoid;
 import io.github.cardillan.mindcode.messages.ERR;
 import org.jspecify.annotations.NullMarked;
@@ -54,7 +56,7 @@ public abstract class AbstractFunctionBuilder extends AbstractCodeBuilder {
             // If it is an array, expand it right here
             ValueStore valueStore = variables.findVariable(identifier.getName(), true);
             if (valueStore instanceof BuiltInArray) {
-                error(identifier, ERR.ARGUMENT_LINKS_REQUIRES_REF);
+                error(identifier, ERR.ARGUMENT_BUILT_IN_REQUIRES_REF);
             } else if (valueStore instanceof ElementsArrayStore array) {
                 expandArray(argument, array, consumer);
             } else {
@@ -67,11 +69,17 @@ public abstract class AbstractFunctionBuilder extends AbstractCodeBuilder {
                 error(argument, ERR.ARGUMENT_REF_IDENTIFIER_REQUESTED);
             }
         } else if (argument.hasExpression()) {
-            final ValueStore value = evaluate(Objects.requireNonNull(argument.getExpression()));
+            final ValueStore value;
+            if (argument.getExpression() instanceof AstAssignment assignment && !isAssignmentToDebugVariable(assignment)) {
+                evaluate(assignment);
+                value = evaluate(Objects.requireNonNull(assignment.getTarget()));
+            } else {
+                value = evaluate(Objects.requireNonNull(argument.getExpression()));
+            }
             if (value == LogicVoid.VOID) {
                 warn(argument, ERR.VOID_ARGUMENT);
             } else if (value instanceof BuiltInArray) {
-                error(argument, ERR.ARGUMENT_LINKS_REQUIRES_REF);
+                error(argument, ERR.ARGUMENT_BUILT_IN_REQUIRES_REF);
             }
 
             if (value instanceof ElementsArrayStore array && !argument.isReference()) {
@@ -82,6 +90,14 @@ public abstract class AbstractFunctionBuilder extends AbstractCodeBuilder {
         } else {
             consumer.accept(new MissingFunctionArgument(argument));
         }
+    }
+
+    protected boolean isAssignmentToDebugVariable(AstAssignment assignment) {
+        if (assignment.getTarget() instanceof AstIdentifier identifier) {
+            ValueStore variable = variables.findVariable(identifier.getName(), true);
+            return variable instanceof LogicVariable.LogicDebug;
+        }
+        return false;
     }
 
     protected void expandArray(AstFunctionArgument argument, ElementsArrayStore array, Consumer<FunctionArgument> consumer) {

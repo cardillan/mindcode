@@ -7,12 +7,12 @@ public class ERR {
     public static final String ALLOCATION_MULTIPLE_HEAP = "Multiple heap allocation declarations.";
     public static final String ALLOCATION_MULTIPLE_STACK = "Multiple stack allocation declarations.";
     public static final String AMBIGUOUS_LABEL = "Ambiguous label '%s'.";
+    public static final String ARGUMENT_BUILT_IN_REQUIRES_REF = "A built-in array may only be passed as a 'ref' argument.";
     public static final String ARGUMENT_IN_MODIFIER_NOT_ALLOWED = "Parameter '%s' isn't input, 'in' modifier not allowed.";
     public static final String ARGUMENT_IN_OUT_MODIFIER_REQUESTED = "Parameter '%s' is declared 'in out' and no 'in' or 'out' argument modifier was used.";
     public static final String ARGUMENT_KEYWORD_INVALID_VALUE = "Invalid value '%s' for keyword parameter: allowed values are '%s'.";
     public static final String ARGUMENT_KEYWORD_IN_OUT_NOT_ALLOWED = "Parameter is an mlog keyword, no 'in' or 'out' modifiers allowed.";
     public static final String ARGUMENT_KEYWORD_UNSPECIFIED_VALUE = "Invalid or unspecified value for keyword parameter: allowed values are '%s'.";
-    public static final String ARGUMENT_LINKS_REQUIRES_REF = "The 'links' array may only be passed as a 'ref' argument.";
     public static final String ARGUMENT_NOT_CONST = "Argument assigned to constant parameter '%s' is not a compile-time constant.";
     public static final String ARGUMENT_NOT_LVALUE = "Argument assigned to output parameter '%s' is not writable.";
     public static final String ARGUMENT_NOT_OPTIONAL = "Parameter '%s' isn't optional, a value must be provided.";
@@ -108,7 +108,7 @@ public class ERR {
     public static final String FORMATTABLE_TOO_MANY_ARGS = "Too many arguments for formattable placeholders.";
     public static final String FOR_EACH_UNBALANCED_GROUPS = "Not enough values to supply this iterator group (provided: %d, required: %d).";
     public static final String FOR_EACH_WRONG_NUMBER_OF_VALUES = "The number of values in the list (%d) must be an integer multiple of the number of iterators (%d).";
-    public static final String FOR_EACH_INVALID_LINKS = "A single iterator and no other values can be used with the 'links' array in a list iteration loop.";
+    public static final String FOR_EACH_INVALID_BUILT_IN = "A single iterator and no other values can be used with a built-in array in a list iteration loop.";
     public static final String FUNCTION_CALL_ASYNC_UNSUPPORTED = "Function or method '%s' cannot be called asynchronously.";
     public static final String FUNCTION_CALL_NOT_ENOUGH_ARGS = "Not enough arguments to the '%s' function (expected %d or more, found %d).";
     public static final String FUNCTION_CALL_UNDEFINED = "Unknown function '%s'.";

@@ -19,8 +19,9 @@ There are several kinds of parameters a function can have:
 
 1. _Input parameter_: serve to pass an argument to the function by the caller.
 2. _Output parameter_: serve to return an output value from the function to the caller, in addition to a value possibly returned by the function itself. Arguments corresponding to output parameters are optional when calling a function. When output arguments are specified, they need to correspond to a global, main, or local variable, and need to be marked with an `out` modifier to express the intention to receive the output value from the function. Variables passed as arguments to output parameters need not be initialized, as they're initialized by the function call.
-3. _Input/output parameter_: serve both to pass a value into the function and to retrieve the value back. Input/output parameters aren't optional. It is possible to use an `in` modifier when passing an argument to input/output parameter, meaning the caller isn't interested in the output value of the argument, or an `out` modifier to also receive the output value from the function. When using the `in` modifier, any expression may be provided, but for the `out` modifier, a global, main, or local variable needs to be used. Variables passed as arguments to input/output parameters should be initialized. Using `in out` modifiers is identical to using just the `out` modifier and causes passing an input value in as well as receiving an output value (it is not possible to opt out from passing the input value to the function).
-4. _Constant parameter_: declared using the `const` modifier. Only functions declared inline may have constant parameters. [Constant values and compile-time constant expressions](SYNTAX-1-VARIABLES.markdown#constants) can be used as arguments of constant parameters. Constant parameters may be used in constant expressions within the function.
+3. _Input/output parameter_: serve both to pass a value into the function and to retrieve the value back. Input/output parameters aren't optional. It is possible to use an `in` modifier when passing an argument to input/output parameter, meaning the caller isn't interested in the output value of the argument, or an `out` modifier to also receive the output value from the function. When using the `in` modifier, any expression may be provided, but for the `out` modifier, a variable or an array element needs to be used. Using `in out` modifiers is identical to using just the `out` modifier and causes passing an input value in as well as receiving an output value (it is not possible to opt out from passing the input value to the function).
+   * Variables passed as arguments to input/output parameters should be initialized. It is possible to use *inline initialization*, that is, assign a value to the argument as it is being passed into the function: `foo(out x = 10);`.
+4. _Constant parameter_: declared using the `const` modifier. Only functions declared `inline` may have constant parameters. [Constant values and compile-time constant expressions](SYNTAX-1-VARIABLES.markdown#constants) can be used as arguments of constant parameters. Constant parameters may be used in constant expressions within the function.
 5. _Reference parameter_: instead of an argument value, a reference to the argument is passed into the function. Reference parameters are declared using the `ref` modifier, and must not use either `in` or `out` modifier at the same time. Arguments passed to the reference parameters also need to be marked with the `ref` keyword. Only functions declared inline may have reference parameters, and only a variable may be passed. It is possible to pass an array (internal, external, or remote) of any length as a reference and access its elements by index from within the function.
 6. _Keyword parameter_: these parameters can be passed to Logic functions and inline functions. They require one of the predefined mlog keywords as an argument. For example, the `uradar` function requires one of the following keywords for each of its first three arguments: `:any`, `:enemy`, `:ally`, `:player`, `:attacker`, `:flying`, `:boss`, `:ground`. The colon is stripped from keywords when converting them to mlog. It is not possible to store one of these values in a variable and pass the variable instead; an inline function can only use the keyword as an argument to another inline function or Logic function. Passing a value different to one of the supported values for a given function argument causes an error.
 7. _Formattable string literal_: specific built-in functions and inline functions may also accept a [formattable string literal](SYNTAX-0-BASICS.markdown#formattable-string-literals) as an argument. An inline function can only use the formattable string literal as an argument to another inline function or a text output built-in function.
@@ -103,7 +104,7 @@ If the first argument passed to the `print()`, `println()`, or `remark()` functi
 * If the `$` character is not followed by a variable name, next argument from the argument list is printed.
 * To separate the variable name from the rest of the text, enclose the name in curly braces: `${name}`. This is not necessary if the next character cannot be part of a variable name. `${}` can be used to place an argument from the argument list immediately followed by some text.
 * It is possible to put expressions, including, for example, function calls, in curly braces: `${sum / count}`.
-* Formattable string literals support the same character escapes as [string literals](SYNTAX-0-BASICS.markdown#string-literals). 
+* Formattable string literals support the same character escapes as [string literals](SYNTAX-0-BASICS.markdown#string-literals).
 * in addition, the `$`character can also be escaped:
   * `print($"a\$b");` outputs `a$b`,
   * `print($"a\\$b");` outputs `a\` followed by the value of `b`.
@@ -156,7 +157,7 @@ The `format` instruction searches the text buffer, looking for a placeholder wit
 
 Apart from the `printf()`, Mindcode supports a new `format()` function, which just outputs the `format` instruction for each of its arguments. The `printf(fmt, value1, value2)` function call is therefore just shorthand for `print(fmt); format(value1, value2);`.
 
-If the text buffer doesn't contain any format placeholder when the `format()` function is called, the function does not output any value. 
+If the text buffer doesn't contain any format placeholder when the `format()` function is called, the function does not output any value.
 
 > [!TIP]
 > Since the `format` instruction allows decoupling the formatting template from the values being applied to the template, Mindcode is unable to apply the print merging optimizations to the `format` instruction with constant values. Use compile-time formatting instead of run-time formatting whenever possible for more efficient code.
@@ -781,9 +782,9 @@ allocate heap in heapMemory;
 ```
 
 > [!TIP]
-> Using a symbolic linked array is the only way in which it is possible to use `@memory-cell`, rather than `@world-cell`, with a world processor. When using plain block names, such as `cell1 .. cell4`, `@world-cell` is assumed on a world-processor target.    
+> Using a symbolic linked array is the only way in which it is possible to use `@memory-cell`, rather than `@world-cell`, with a world processor. When using plain block names, such as `cell1 .. cell4`, `@world-cell` is assumed on a world-processor target.
 
-Compared to a simple external stack, a large stack adds a small overhead due to the need to manage switching between different memory blocks. Stack switches occur at recursive function calls, not at each stack access, to minimize execution overhead. As a consequence, a small portion of each memory block may remain unused. On top of that, three to four elements of each memory block are reserved for stack management. To minimize wasted space and execution overhead, use memory banks or world cells instead of memory cells for large stacks.    
+Compared to a simple external stack, a large stack adds a small overhead due to the need to manage switching between different memory blocks. Stack switches occur at recursive function calls, not at each stack access, to minimize execution overhead. As a consequence, a small portion of each memory block may remain unused. On top of that, three to four elements of each memory block are reserved for stack management. To minimize wasted space and execution overhead, use memory banks or world cells instead of memory cells for large stacks.
 
 #### Internal stack
 
@@ -793,7 +794,7 @@ Mindcode builds an internal stack when an external one is not declared. The inte
 
 Local arrays declared in a recursive function are not shared between calls, each call gets its own copy of the array. The arrays aren't stored on the stack. Instead, the array length is multiplied by the [stack depth](SYNTAX-5-OTHER.markdown#option-stack-depth), and each invocation of the function uses a different portion of the array. That makes index-based access to the array a bit slower than usual (the starting offset for the current function call needs to be added each time), but no array copying to/from the stack is required.
 
-As a consequence, large arrays declared in recursive functions may require a lot of space. The default stack depth is 10, so creating a 20-element array requires 200 actual array elements. With greater stack depths, the requirements are even larger. 
+As a consequence, large arrays declared in recursive functions may require a lot of space. The default stack depth is 10, so creating a 20-element array requires 200 actual array elements. With greater stack depths, the requirements are even larger.
 
 ## Atomic functions
 
