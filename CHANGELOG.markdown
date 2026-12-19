@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project now adheres to [Semantic Versioning](https://semver.org/).
 
+## 3.22.0 – Unreleased
+
+### Changed
+
+* Changed function calls to support [inline initialization of in/out function arguments](/doc/syntax/SYNTAX-4-FUNCTIONS.markdown#function-parameters).
+
 ## 3.21.8 – 2026-12-13
 
 ### Changed

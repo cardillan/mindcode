@@ -99,7 +99,7 @@ public class ForEachLoopStatementsBuilder extends AbstractLoopBuilder implements
 
     private void buildBuiltInArrayForLoop(AstForEachLoopStatement node) {
         if (node.getIteratorGroups().size() > 1) {
-            error(node.getIteratorGroups().get(1), ERR.FOR_EACH_INVALID_LINKS);
+            error(node.getIteratorGroups().get(1), ERR.FOR_EACH_INVALID_BUILT_IN);
         }
 
         // We need to switch contexts
@@ -686,7 +686,7 @@ public class ForEachLoopStatementsBuilder extends AbstractLoopBuilder implements
                         return INACTIVE_VALUE;
                     }
                     case BuiltInArray _ -> {
-                        error(value, ERR.FOR_EACH_INVALID_LINKS);
+                        error(value, ERR.FOR_EACH_INVALID_BUILT_IN);
                         return LogicVariable.INVALID;
                     }
                     case ElementsArrayStore arrayStore -> {

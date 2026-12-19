@@ -484,7 +484,7 @@ class GeneralOptimizationTest extends AbstractOptimizerTest<Optimizer> {
                         print(a);
                         a = 5;
                         print(a);
-                        print(a = 20);
+                        print((a = 20));
                         """,
                 createInstruction(SET, ".a", "10"),
                 createInstruction(PRINT, ".a"),
