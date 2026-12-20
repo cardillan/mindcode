@@ -37,7 +37,7 @@
 		"@codemirror/lint": "^6.9.8",
 		"@codemirror/search": "^6.7.3",
 		"@codemirror/state": "^6.7.6",
-		"@codemirror/view": "^6.44.2",
+		"@codemirror/view": "^6.44.3",
 		"@eslint/config-helpers": "^0.7.0",
 		"@eslint/js": "^10.0.1",
 		"@fsegurai/codemirror-theme-forest": "^6.5.0",
