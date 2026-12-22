@@ -45,7 +45,7 @@
 		"@internationalized/date": "^3.12.4",
 		"@lezer/common": "^1.5.7",
 		"@lezer/generator": "^1.8.1",
-		"@lezer/lr": "^1.4.13",
+		"@lezer/lr": "^1.4.14",
 		"@lucide/svelte": "^1.90.0",
 		"@sveltejs/adapter-static": "^4.0.1",
 		"@sveltejs/kit": "^3.5.2",
