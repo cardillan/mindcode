@@ -4,7 +4,7 @@ There's currently a bunch of issues marked with the [`help wanted`](https://gith
 
 ## Guidelines
 
-Mindcode uses JDK22, Maven and Spring Boot.
+Mindcode uses JDK 25, Maven and Spring Boot.
 
 The project consists of separate modules:
 * `mindcode-annotations` contains annotation preprocessor used for automatic code generation.
@@ -45,7 +45,7 @@ Note: The Docker is set up to allow running Mindcode in Docker alongside a local
 
 ### Native installation
 
-1. Install Java 17+, Maven 3.6, and PostgreSQL
+1. Install Java 25+, Maven 3.6+, and PostgreSQL
 2. Create a database in PostgreSQL named `mindcode_development`
 
 #### Windows
@@ -58,10 +58,10 @@ SET SPRING_DATASOURCE_USERNAME=postgres_username
 SET SPRING_DATASOURCE_PASSWORD=postgres_password
 ```
 
-You also need to set a `JAVA_HOME` variable pointing to the directory containing your Java 17 installation, for example (the exact path depends on the distribution and version of Java you've installed):
+You also need to set a `JAVA_HOME` variable pointing to the directory containing your Java 25 installation, for example (the exact path depends on the distribution and version of Java you've installed):
 
 ```
-SET JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-17.0.6.10-hotspot
+SET JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-25.0.0.0-hotspot
 ```
 
 (You can also set all these variables permanently in the _System Properties_ dialog, in the _Advanced_ tab, after pressing the _Environment Variables..._ button.)
