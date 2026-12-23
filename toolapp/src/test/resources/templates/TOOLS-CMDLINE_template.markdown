@@ -2,8 +2,8 @@
 
 After building the project, an executable jar file is created at `compiler\target\mindcode.jar`. In the bin directory, there's a Linux script file `mindcode` and a Windows batch file `mindcode.bat`, which can be used to run the command line tool.
 
-* Linux `mindcode` file requires Java 22 executable to be on the path.
-* Windows `mindcode.bat` file requires the `JAVA_HOME` variable to point to Java 22 installation.
+* Linux `mindcode` file requires Java 25 executable to be on the path.
+* Windows `mindcode.bat` file requires the `JAVA_HOME` variable to point to Java 25 installation.
 
 # Using the command line tool
 
@@ -68,13 +68,13 @@ Compiler options, such as target Mindustry Logic version and compiler optimizati
 
 The tool app checks for updates at startup. The updates are detected by downloading the [`releases.json` file](https://raw.githubusercontent.com/cardillan/mindcode/refs/heads/devel/toolapp/releases.json) from the webapp endpoint, with a cooldown period of 12 hours. This file is cached locally, and new updates are detected by comparing the current version against the version in the releases file. Three levels of importance are assigned to the updates:
 
-* Optional: the new version only contains new features – no new bug fixes. 
+* Optional: the new version only contains new features – no new bug fixes.
 * Recommended: the new version contains bug fixes for bugs with limited impact.
 * Critical: the new version contains bug fixes for critical bugs or updates to match changes in Mindustry that are not backward compatible.
 
 Update check may be disabled by using the `--no-update-check` command line option.
 
-The endpoint collects information about the version of the client app. No other data are collected. 
+The endpoint collects information about the version of the client app. No other data are collected.
 
 # Command line help
 

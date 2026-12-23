@@ -64,7 +64,7 @@ Actual POM edges: `compiler → annotations`; `schemacode, exttest, toolapp, sam
 
 ## Conventions & pitfalls
 
-- **Java version docs conflict**: CI, `system.properties`, Heroku and POM properties use Java **25** (compiler plugin `source/target 22`), Docker uses 22, `CONTRIBUTING.markdown` and CLI docs mention 22/17+. Match CI (JDK 25, Node 24).
+- **Java version**: project targets Java 25 (CI, `system.properties`, module POM properties, Docker, docs). Module POMs also set compiler plugin `source/target` to 25. Match CI (JDK 25, Node 24).
 - `compiler/src/main/resources/mimex` is a git submodule (`mimex-data`); use recursive checkout.
 - Commit generated ANTLR parser files when changing `.g4`; AST visitors/printers are generated into `target/generated-sources/annotations` and are not checked in. `grammar.bat`/`grammar2.bat` have hardcoded `C:\Home\mindcode` paths and need `%JAVA_HOME%` and `unix2dos`.
 - `CONTRIBUTING.markdown`: do not change syntax or make large changes without discussing first; optimizers are undocumented/fragile and unlike textbook compiler passes.

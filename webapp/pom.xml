@@ -275,8 +275,8 @@
                 <version>3.16.0</version>
                 <configuration>
                     <showDeprecation>false</showDeprecation>
-                    <source>22</source>
-                    <target>22</target>
+                    <source>25</source>
+                    <target>25</target>
                     <compilerArgs>
                         <arg>-proc:none</arg>
                         <arg>-parameters</arg>
