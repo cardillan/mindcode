@@ -46,7 +46,7 @@
 		"@lezer/common": "^1.5.7",
 		"@lezer/generator": "^1.8.1",
 		"@lezer/lr": "^1.4.14",
-		"@lucide/svelte": "^1.94.0",
+		"@lucide/svelte": "^1.96.0",
 		"@sveltejs/adapter-static": "^4.0.2",
 		"@sveltejs/kit": "^3.7.0",
 		"@sveltejs/load-config": "^0.2.4",
