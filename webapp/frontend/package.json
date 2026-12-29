@@ -59,7 +59,7 @@
 		"eslint": "^10.17.0",
 		"eslint-config-prettier": "^10.2.0",
 		"eslint-plugin-svelte": "^3.24.1",
-		"globals": "^17.15.0",
+		"globals": "^17.15.1",
 		"mdsvex": "^1.2.0",
 		"prettier": "^3.10.3",
 		"prettier-plugin-svelte": "^4.2.0",
@@ -72,7 +72,7 @@
 		"tailwindcss": "^4.3.3",
 		"tw-animate-css": "^1.5.0",
 		"typescript": "^6.0.3",
-		"typescript-eslint": "^8.76.0",
+		"typescript-eslint": "^8.77.0",
 		"vaul-svelte": "^1.0.0-next.7",
 		"vite": "^8.4.4",
 		"vitest": "^5.1.2"
